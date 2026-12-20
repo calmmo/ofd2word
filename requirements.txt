@@ -1,0 +1,24 @@
+# OFD 转 Word 工具依赖（Python 3.8+，推荐 3.10）
+# 安装：pip install -r requirements.txt
+# 国内加速：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# ---- 核心库 ----
+# OFD -> PDF（纯 Python 解析，>=0.4）
+easyofd>=0.4.2
+
+# PDF -> Word（保留文字/表格/图片坐标，重构为流式 docx）
+pdf2docx>=0.5.8
+
+# ---- 版本锁定（重要！实测验证，避免新版破坏兼容）----
+# reportlab 5.x 要求 Python 3.10+；3.8/3.9 用户必须锁 4.2.5
+reportlab==4.2.5
+
+# pdf2docx 0.5.8 依赖旧版 PyMuPDF 的 Rect.get_area()；
+# PyMuPDF 1.24+ 移除了该方法会导致转换报错，必须锁 1.23.x
+PyMuPDF==1.23.26
+
+# ---- 图像处理（easyofd / pdf2docx 间接依赖，显式列出便于排查）----
+pillow>=10.0.0
+
+# ---- 打包 exe 用（可选，仅生成独立可执行文件时安装）----
+pyinstaller>=6.0.0
